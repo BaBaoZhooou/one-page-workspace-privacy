@@ -1,83 +1,212 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>一页工作台 - 隐私政策</title>
-  <style>
-    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; color: #282624; background: #f7f5f2; }
-    body { margin: 0; }
-    main { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 64px 0 88px; }
-    header { padding-bottom: 28px; border-bottom: 1px solid #ccc9c5; }
-    h1 { margin: 0 0 12px; font-family: Georgia, "Songti SC", serif; font-size: clamp(30px, 6vw, 52px); font-weight: 400; }
-    h2 { margin: 36px 0 12px; font-family: Georgia, "Songti SC", serif; font-size: 22px; font-weight: 400; }
-    p, li { color: #4a4846; font-size: 15px; line-height: 1.8; }
-    ul { padding-left: 22px; }
-    .meta { color: #726f6d; font-size: 13px; }
-    .notice { margin-top: 28px; padding: 16px 18px; border: 1px solid #1f1d1d; background: #c9dce9; }
-    code { padding: 2px 5px; background: #ebe8e3; }
-    a { color: #245a7a; }
-  </style>
-</head>
-<body>
-  <main>
-    <header>
-      <h1>隐私政策</h1>
-      <p>适用于 Chrome 扩展“一页工作台”</p>
-      <p class="meta">生效日期：2026 年 9 月 4 日</p>
-    </header>
-
-    <p class="notice">本扩展不设开发者服务器或用户账户。工作台配置与缓存默认仅保存在用户当前 Chrome 本机。使用联网功能时，完成查询所必需的数据会直接发送到用户启用的第三方服务。</p>
-
-    <h2>1. 本机保存的数据</h2>
-    <p>扩展会在 Chrome 扩展本地存储和 IndexedDB 中保存以下数据：</p>
-    <ul>
-      <li>用户添加的快捷网址、待办事项；</li>
-      <li>研究主题、目标期刊名称或 ISSN、文献状态；</li>
-      <li>关注的行情代码、行情缓存与刷新状态；</li>
-      <li>主题、搜索引擎、背景图片等界面设置；</li>
-      <li>用户主动填写的 Alpha Vantage API Key、兼容 AI API Key、API 地址和模型 ID。</li>
-    </ul>
-    <p>API Key 只保存在当前 Chrome 本机，不上传给开发者，也不会包含在扩展导出的 JSON 备份中。</p>
-
-    <h2>2. 发送给第三方服务的数据</h2>
-    <p>只有在用户启用或使用相应功能时，扩展才会直接连接以下服务：</p>
-    <ul>
-      <li><strong>Crossref</strong>：接收研究主题、期刊名或 ISSN，用于检索公开文献元数据。</li>
-      <li><strong>Alpha Vantage</strong>：接收行情代码和用户自己的 Alpha Vantage API Key，用于查询行情或搜索代码。</li>
-      <li><strong>腾讯行情接口</strong>：接收预设指数代码，用于拉取公开指数日线。</li>
-      <li><strong>用户配置的兼容 AI API</strong>：接收用户主动提交的问题；在 AI 文献排序时，还会接收研究主题、期刊规则及候选文献的标题、作者、摘要、DOI 等元数据。</li>
-    </ul>
-    <p>第三方服务会依据各自的隐私政策处理其收到的数据。用户应在启用服务前查看对应供应商的政策。本扩展不会把这些查询转发给开发者。</p>
-
-    <h2>3. 开发者不会进行的处理</h2>
-    <ul>
-      <li>不建立用户账户；</li>
-      <li>不出售、出租或交易用户数据；</li>
-      <li>不投放广告；</li>
-      <li>不进行行为追踪、跨站追踪或用户画像；</li>
-      <li>不将数据用于信用评估、借贷或与扩展核心用途无关的目的；</li>
-      <li>不下载或执行远程代码。</li>
-    </ul>
-    <p>从 Chrome API 获取的信息，其使用遵守 Chrome Web Store 用户数据政策，包括 Limited Use（有限使用）要求。</p>
-
-    <h2>4. 数据删除与保留</h2>
-    <p>用户可在扩展“设置 → 外观与数据”中选择“删除全部本地数据”，清除工作台配置、API Key、文献与行情缓存。卸载扩展会移除该扩展的 Chrome 本地存储。第三方服务已收到的数据，其保留期限由对应服务的政策决定。</p>
-
-    <h2>5. 权限用途</h2>
-    <ul>
-      <li><code>storage</code>：保存本地配置、API 配置和刷新状态。</li>
-      <li><code>favicon</code>：显示用户保存的快捷网址图标。</li>
-      <li><code>alarms</code>：定时检查文献与行情更新。</li>
-      <li>Crossref、Alpha Vantage 与腾讯行情 host permissions：仅用于拉取相应文献或行情数据。</li>
-      <li>可选 HTTPS host permission：仅在用户保存兼容 AI API 地址时，按该精确域名单独请求授权。</li>
-    </ul>
-
-    <h2>6. 政策变更</h2>
-    <p>如数据处理方式发生实质变化，本页面将更新生效日期，并在适用时通过扩展页面或商店列表告知用户。</p>
-
-    <h2>7. 联系方式</h2>
-    <p>隐私问题或数据处理咨询：<a href="mailto:18703675690bo@gmail.com">18703675690bo@gmail.com</a></p>
-  </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>一页工作台 · 隐私政策</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f5f2;
+        --card: #f4f2ef;
+        --heading: #1f1d1d;
+        --ink: #4a4846;
+        --muted: #686563;
+        --line: #ccc9c5;
+        --blue: #284e67;
+        --tint: #e2ebf0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #211f1e;
+          --card: #242221;
+          --heading: #f7f3ed;
+          --ink: #dedad5;
+          --muted: #b8b2ac;
+          --line: #57524e;
+          --blue: #c3e1f5;
+          --tint: #363f47;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        font:
+          16px/1.8 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        color: var(--ink);
+      }
+      main {
+        width: min(840px, calc(100% - 24px));
+        margin: clamp(12px, 4vw, 64px) auto;
+        padding: clamp(20px, 5vw, 58px);
+        background: var(--card);
+        border: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      strong {
+        color: var(--heading);
+      }
+      h1,
+      h2 {
+        font-family: Georgia, "Songti SC", "SimSun", serif;
+        font-weight: 400;
+      }
+      h1 {
+        margin: 8px 0;
+        font-size: clamp(28px, 5vw, 38px);
+        line-height: 1.35;
+      }
+      h2 {
+        margin: 36px 0 12px;
+        font-size: 21px;
+        line-height: 1.5;
+      }
+      p,
+      ul {
+        margin: 12px 0;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      li + li {
+        margin-top: 9px;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px;
+      }
+      .brand {
+        font-weight: 650;
+        color: var(--blue);
+        letter-spacing: 0.03em;
+      }
+      .meta {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .notice {
+        margin: 24px 0;
+        padding: 16px 20px;
+        border-left: 3px solid var(--blue);
+        background: var(--tint);
+      }
+      a {
+        color: var(--blue);
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">一页工作台 · babaolab</div>
+        <h1>隐私政策</h1>
+        <p class="meta">适用于 Chrome 扩展「一页工作台」0.2.6 版 · 2026 年 12 月 27 日修订</p>
+      </header>
+      <p class="notice">
+        一页工作台将 Chrome
+        新标签页替换为个人工作台，无需注册。配置、密钥和缓存保存在当前浏览器的本机存储里。新安装会自动查询三项预设指数。你可以关闭自动更新，单独使用本地网址、待办和搜索。
+      </p>
+      <h2>本机保存哪些数据</h2>
+      <p>
+        扩展通过 Chrome 本地存储和 IndexedDB
+        保存快捷网址、待办、文献规则、题录和阅读状态、行情代码及缓存、刷新时间和计数、主题、搜索选项、背景图片，以及你填写的服务地址、模型
+        ID 和 API
+        密钥。这些内容用于在新标签页恢复你的工作台、显示所选内容和执行你配置的更新。扩展不主动同步到其他设备。
+      </p>
+      <p>
+        工作台不会扫描你访问的其他网页或读取 Chrome
+        浏览历史。文献详情的阅读状态和收藏记录保存在本机。字符海洋背景由扩展在本地绘制，动画不联网，也不记录操作轨迹。
+      </p>
+      <p>
+        密钥未另行加密。能访问此浏览器配置的人或程序可能读到这些信息。请勿把密钥放进网址、任务或截图中。扩展不保存独立的搜索历史或问答记录，浏览器或服务商可能有各自的记录。
+      </p>
+      <h2>什么时候会连接外部服务</h2>
+      <ul>
+        <li>
+          <strong>搜索与网址。</strong
+          >输入联想和“工作台”模式的查询在本地完成。选择外部搜索引擎并提交后，Google、Bing
+          或百度会收到搜索词。打开网址、论文或 DOI 时，浏览器会访问相应网站。快捷入口使用内置图标或 Chrome
+          的网站图标接口。向该接口查询图标时只提供网站来源，不附带网址路径和查询参数。
+        </li>
+        <li>
+          <strong>腾讯行情。</strong
+          >预设的纳斯达克综合、恒生科技和上证指数通过腾讯行情接口获取日线，请求包含指数代码和日线参数。
+        </li>
+        <li>
+          <strong>Alpha Vantage。</strong
+          >填写密钥后，查询黄金、其他自选股和公司资料会发送行情代码及该服务的密钥。点击代码搜索还会发送你输入的关键词。密钥按该接口要求出现在请求参数里。
+        </li>
+        <li>
+          <strong>Crossref。</strong>填写研究主题或期刊后，检索请求会发送主题、期刊名称或
+          ISSN、日期范围与查询参数。
+        </li>
+        <li>
+          <strong>自选 AI 服务。</strong>测试连接会发送简短测试语句。选择“问
+          AI”提交后会发送问题及工作台的回答指令。另行开启 AI
+          文献排序后，服务还会收到研究主题、期刊规则和候选题录，可能包含标题、作者、期刊、日期、DOI、摘要和主题词。调用时会发送模型
+          ID 和该服务的密钥。升级自旧版本且已有密钥的用户，若旧配置没有单独的排序开关，会延续以前的行为，请在“AI
+          服务”中核对。
+        </li>
+      </ul>
+      <p>
+        文献与行情可以在打开工作台、到达定时检查时间、修改或导入相关规则时自动更新。可在“设置 → 文献推荐”和“设置
+        → 市场观察”分别关闭自动更新，关闭后仍可手动刷新。隐藏分区只改变显示。设置 AI
+        服务时，请先确认目标主机和费用。
+      </p>
+      <p>
+        文献、行情和 AI 请求通过 HTTPS 直接发往相应服务。服务商可能接收 IP
+        地址等网络信息，并按各自政策处理和保留数据。开发者不提供中转服务器。
+      </p>
+      <h2>扩展权限如何使用</h2>
+      <p>
+        <code>storage</code> 用于本地保存，<code>favicon</code> 用于快捷网址图标，<code>alarms</code>
+        用于检查刷新时间。固定站点权限覆盖 Crossref、Alpha Vantage 和腾讯行情接口。AI
+        服务地址由你决定，使用测试连接或保存连接等操作时，扩展按指定的 HTTPS
+        主机申请可选权限。测试新地址后会尝试释放临时授权，更换或移除连接时会尝试释放旧主机授权。也可在 Chrome
+        扩展管理页核对。
+      </p>
+      <h2>备份、保留与删除</h2>
+      <ul>
+        <li>
+          “设置 → 数据管理”可以导出配置 JSON、收藏 JSON 或 RIS 引文。备份不含单独保存的 API 密钥、AI
+          接口地址和背景图。网址本身可能带有私有参数，收藏也可能包含研究方向、摘要和推荐理由。请妥善保管这些文件。
+        </li>
+        <li>
+          确认导入配置会保留本机已有密钥、背景和收藏，并按导入设置决定是否联网。确认导入收藏只合并题录。修复异常配置或缓存前会在本机保存原始副本。
+        </li>
+        <li>
+          本机配置、收藏和密钥会保留到你修改、删除或卸载扩展。更新时，缓存可能被替换。可以分别移除背景和服务密钥。在“设置
+          →
+          数据管理”点击“删除全部本地数据”并再次确认，会清除本机的工作台配置、密钥、收藏、修复副本、背景和缓存，重新生成默认设置。默认行情检查也会恢复。已下载的文件和已发送给第三方的数据需另行管理。
+        </li>
+      </ul>
+      <h2>数据用途与联系</h2>
+      <p>
+        开发者不建立用户账户，不出售或出租用户数据，不投放广告，不进行行为追踪、跨站追踪或用户画像，也不将数据用于信用评估、借贷或无关用途。所有脚本随扩展分发，不加载远程代码。我们仅将通过
+        Chrome API 获得的信息用于工作台功能，并遵守 Chrome 应用商店用户数据政策及其<a
+          href="https://developer.chrome.com/docs/webstore/program-policies/limited-use"
+          >有限使用要求</a
+        >。
+      </p>
+      <p>
+        数据处理方式发生实质变化时，我们会更新本页并注明修订日期。如有问题，请联系
+        <a href="mailto:18703675690bo@gmail.com">18703675690bo@gmail.com</a>。
+      </p>
+      <p class="meta">
+        如你主动发送支持邮件，我们仅使用你的发件地址和邮件内容处理咨询。请勿附上密钥、完整备份或其他私人数据。
+      </p>
+    </main>
+  </body>
 </html>
