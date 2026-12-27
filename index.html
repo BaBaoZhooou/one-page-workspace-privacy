@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="一页工作台是一个 Chrome 新标签页扩展。查看快捷入口、待办、文献和行情的使用方法，以及数据备份、联网和隐私设置。"
+    />
+    <title>一页工作台 · 使用指南与支持</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #f8f6f1;
+        --ink: #1e2b33;
+        --accent: #225575;
+        --muted: #465661;
+        --line: #c6c9c8;
+        --blue: #c9ddea;
+        --sun: #f5c3ab;
+        --bg: #edf2f3;
+        --grid: #233a470b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #222323;
+          --ink: #f7f4ed;
+          --accent: #b0d6ee;
+          --line: #515c63;
+          --muted: #bfccd1;
+          --blue: #304e62;
+          --sun: #764c42;
+          --bg: #151719;
+          --grid: #a7c9d80c;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+          linear-gradient(var(--grid) 1px, transparent 1px), var(--bg);
+        background-size: 32px 32px;
+        color: var(--ink);
+        font:
+          16px/1.8 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Microsoft Yahei",
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 1050px;
+        width: calc(100% - 36px);
+        margin: clamp(16px, 5vw, 76px) auto;
+        background: var(--paper);
+        border: 1px solid var(--ink);
+        box-shadow: 7px 7px var(--blue);
+      }
+      header,
+      footer,
+      nav {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 18px clamp(18px, 4vw, 52px);
+      }
+      header {
+        border-bottom: 1px solid var(--ink);
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        color: var(--ink);
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .brand {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        font:
+          bold 14px/1.4 Georgia,
+          serif;
+        letter-spacing: 1px;
+      }
+      .brand span {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--blue);
+        border: 1px solid var(--ink);
+        box-shadow: 4px 4px var(--sun);
+        font:
+          italic 21px Georgia,
+          serif;
+      }
+      .intro {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        align-items: center;
+        gap: 30px;
+        padding: clamp(30px, 6vw, 70px) clamp(18px, 4vw, 52px);
+        border-bottom: 1px solid var(--ink);
+      }
+      h1,
+      h2 {
+        margin: 0;
+        font-family: Georgia, "Songti SC", SimSun, serif;
+        line-height: 1.35;
+      }
+      h1 {
+        font-size: clamp(42px, 6.2vw, 70px);
+      }
+      h2 {
+        font-size: 30px;
+        margin-bottom: 20px;
+      }
+      article h2 {
+        margin-bottom: 0;
+        font-size: 22px;
+      }
+      p {
+        margin: 12px 0 0;
+        color: var(--muted);
+      }
+      .intro p {
+        font-size: 17px;
+      }
+      .ocean {
+        container-type: inline-size;
+        min-width: 0;
+        position: relative;
+        display: grid;
+        align-items: center;
+        aspect-ratio: 2/1;
+      }
+      .ocean:before {
+        position: absolute;
+        content: "";
+        display: block;
+        aspect-ratio: 1;
+        width: 45%;
+        border-radius: 50%;
+        background: var(--sun);
+        right: 10%;
+        outline: 1px solid var(--sun);
+        outline-offset: 5px;
+      }
+      pre {
+        position: relative;
+        transform: rotate(-5deg);
+        margin: 0;
+        font:
+          600 1.72cqw/0.98 Menlo,
+          Consolas,
+          monospace;
+        color: var(--ink);
+        overflow-wrap: normal;
+      }
+      .guide {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-bottom: 1px solid var(--ink);
+      }
+      article,
+      #support {
+        padding: clamp(24px, 4vw, 46px) clamp(18px, 4vw, 52px);
+      }
+      article:nth-child(odd) {
+        border-right: 1px solid var(--line);
+      }
+      article:nth-child(n + 3) {
+        border-top: 1px solid var(--line);
+      }
+      article h2 span {
+        display: inline-block;
+        font:
+          600 13px Menlo,
+          monospace;
+        letter-spacing: 1px;
+        margin-right: 14px;
+        color: var(--accent);
+        vertical-align: middle;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding: 15px 0;
+      }
+      summary {
+        font-weight: 600;
+        cursor: pointer;
+      }
+      kbd {
+        font:
+          14px Menlo,
+          monospace;
+        color: var(--ink);
+        padding: 2px 6px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+      }
+      .help {
+        border-left: 3px solid var(--accent);
+        background: var(--bg);
+        padding: 16px 20px;
+        margin-top: 20px;
+      }
+      footer {
+        border-top: 1px solid var(--ink);
+        font-size: 14px;
+      }
+      @media (max-width: 740px) {
+        .intro,
+        .guide {
+          grid-template-columns: 1fr;
+        }
+        .ocean {
+          width: min(100%, 400px);
+          margin: auto;
+        }
+        article:nth-child(odd) {
+          border-right: 0;
+        }
+        article + article {
+          border-top: 1px solid var(--line);
+        }
+        nav {
+          font-size: 15px;
+        }
+        .intro {
+          gap: 24px;
+        }
+      }
+      @supports not (font-size: 1cqw) {
+        .ocean {
+          display: none;
+        }
+        .intro {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand"><span aria-hidden="true">W.</span> ONE PAGE WORKSPACE</div>
+        <nav aria-label="帮助导航">
+          <a href="#guide">使用指南</a><a href="#support">常见问题</a><a href="privacy-policy.html">隐私政策</a>
+        </nav>
+      </header>
+      <section class="intro" aria-label="扩展介绍">
+        <div>
+          <h1>一页工作台</h1>
+          <p>打开 Chrome 新标签页，看看今天的待办，接着读上次收藏的论文。常用网址和自选行情也在手边。</p>
+          <p>无需注册。点右上角「设置」就能决定保留哪些分区。</p>
+        </div>
+        <div class="ocean" aria-hidden="true">
+          <pre>
+                                              8
+                                              %SS
+                                             sss%%S
+                                            soooss%%S
+                                           xxxoooooss%S
+8S                                        ttxxxxooooo##@##@##@#####S
+ %%%                                   8####@@##@@#@@#@@#@@@@@@#@@##@##@#88
+ %ss%%                  8S       #####@@#@@##@##@@##@##@##@@#@@##@##@@@@@#@@####
+ soosss                 sosss##@###@#8##8###8##8##88##8##8##8####@8#@##@@##@@#@@###
+ sxxoooss              #x#####88#888888888888S88S88S88S88S8888#888to#oo#######@@#@@##
+  otxxxooos        ####8888SS8SSSSS%SS%%S%%S%%SS%SS%SSSSSSSSSSSS8Stx#xt888888#8##8###@@
+    tttxxxooo S#8888S%SS%s%%ssssossosssossossssssssss%ss%%s%%s%%8Stx8xt88S%%S@@@S%SSS%SS
+      rrtttxx8S%%%sssoxxxxtxxttxttoxttxttxxtxxxxxxoosss%%SSSSSSs%8xt8orSSsoos%SS%sxti:
+       tirr%oxxtrrri;;;:::x  xoosoxx::;;;;i;iriirs%%%SSSSSS%%%sttttttttttrttrrtri:
+       tirtxx                sssx              %S%%%%%%%ssss;:;;::;::
+      trrtxo                 so               %%%sssssoo
+     trtxo                                    sssooxx
+    xttxs                                     oxt
+   xtxs
+  xxo%
+ %os
+ S%</pre>
+        </div>
+      </section>
+      <section class="guide" id="guide" aria-label="使用指南">
+        <article>
+          <h2><span>01</span>常用入口与搜索</h2>
+          <p>
+            点「添加」保存网址，拖动图标排序，右键编辑。把搜索框左侧的选项切换为「工作台」，即可在本机查找当前显示的条目。选用外部搜索引擎并提交时，关键词会发给对应服务。
+          </p>
+        </article>
+        <article>
+          <h2><span>02</span>今天要做的事</h2>
+          <p>
+            在待办清单输入任务并按回车。点击已有任务文字即可调整截止日期和优先级。「今天」还会显示已经逾期、尚未完成的任务。
+          </p>
+        </article>
+        <article>
+          <h2><span>03</span>追踪近期论文</h2>
+          <p>
+            在「设置 → 文献推荐」填入研究主题、期刊或 ISSN 并保存。工作台会通过 Crossref
+            检索近两周的题录。点「详情」可复制 DOI 或打开原文。在「数据管理」中可将收藏导出为 RIS，供 Zotero
+            等工具使用。
+          </p>
+        </article>
+        <article>
+          <h2><span>04</span>查看自选行情</h2>
+          <p>
+            点已有数据的指数，移动指针或按方向键查看交易日数据。三项预设指数来自腾讯行情。黄金、其他自选行情和代码搜索需要自行配置
+            Alpha Vantage 密钥。日线可能滞后，仅供参考。
+          </p>
+        </article>
+      </section>
+      <section id="support">
+        <h2>常见问题与支持</h2>
+        <details>
+          <summary>如何关闭鲨鱼背景或改用深色模式？</summary>
+          <p>
+            点顶部波纹按钮可暂停当前页。要让所有标签页生效，打开「设置 →
+            外观布局」，将页面背景改为静态或关闭后保存。这里也能切换浅色、深色、跟随系统和本机图片。系统开启减少动态效果时，动画会自动静止。
+          </p>
+        </details>
+        <details>
+          <summary>怎样只使用本地功能？</summary>
+          <p>
+            在「设置 → 市场观察」关闭「自动更新行情」，在「设置 →
+            文献推荐」关闭「自动更新文献」并保存。将搜索选项切到「工作台」。隐藏分区不会停止自动更新。新安装默认请求三项指数，手动刷新、访问网站和使用第三方服务也会联网。
+          </p>
+        </details>
+        <details>
+          <summary>必须填写 API 密钥吗？</summary>
+          <p>
+            快捷入口、待办、本机搜索、Crossref 检索和预设指数均无需密钥。可选 AI 功能只连接你配置并授权的 HTTPS
+            主机。提问会发送问题，另行开启文献排序会发送研究规则和候选题录。结果请核对原文。第三方服务可能收费，密钥在本机未另行加密，请勿保存在共享设备上。
+          </p>
+        </details>
+        <details>
+          <summary>如何从本机加载版迁移到商店版？</summary>
+          <p>
+            先在原工作台的「设置 → 数据管理」分别导出配置和收藏
+            JSON，确认文件已下载后再切换扩展。进入商店版，分别导入两个文件并核对预览。配置会替换，收藏会合并。密钥、AI
+            地址和背景图需重新设置。请保管好备份，切勿把完整备份发给他人。
+          </p>
+        </details>
+        <details>
+          <summary>如何清除本机数据？</summary>
+          <p>
+            在「设置 →
+            数据管理」选择「删除全部本地数据」并确认。该操作会恢复默认设置，包括默认行情检查。已导出的文件和第三方服务保存的数据需另行处理。
+          </p>
+        </details>
+        <details>
+          <summary>快捷键没有反应怎么办？</summary>
+          <p>
+            新标签页打开时，焦点可能在浏览器地址栏。先点击工作台空白处，再按 <kbd>/</kbd> 搜索、<kbd>N</kbd>
+            添加待办、<kbd>?</kbd> 查看帮助或 <kbd>Esc</kbd> 返回。
+          </p>
+        </details>
+        <p class="help">
+          需要帮助？请联系
+          <a href="mailto:18703675690bo@gmail.com">18703675690bo@gmail.com</a>，提供扩展版本、Chrome
+          版本和复现步骤。请勿发送密钥、完整备份或含有私人信息的截图。
+        </p>
+      </section>
+      <footer>
+        <span>babaolab · 一页工作台 0.2.6</span><a href="privacy-policy.html">隐私政策与数据使用</a>
+      </footer>
+    </main>
+  </body>
+</html>
